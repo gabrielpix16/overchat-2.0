@@ -3,7 +3,7 @@ const Over = {
   versao: "2.0",
 
   responder(mensagem) {
-    return `Você disse: "${mensagem}" 👹
+    return `Recebi sua mensagem: "${mensagem}" 👹
 
 Ainda estou recebendo meu cérebro de inteligência artificial.`;
   }
@@ -11,15 +11,66 @@ Ainda estou recebendo meu cérebro de inteligência artificial.`;
 
 const formulario = document.getElementById("formulario");
 const campoMensagem = document.getElementById("mensagem");
-const resposta = document.getElementById("resposta");
+const mensagens = document.getElementById("mensagens");
 
-formulario.addEventListener("submit", function(event) {
-  event.preventDefault();
+function mostrarMensagem(remetente, conteudo) {
+  const elemento = document.createElement("p");
 
-  const mensagem = campoMensagem.value.trim();
+  elemento.textContent = `${remetente}: ${conteudo}`;
+  mensagens.appendChild(elemento);
 
-  if (!mensagem) return;
+  mensagens.scrollTop = mensagens.scrollHeight;
+}
 
-  resposta.textContent = Over.responder(mensagem);
-  campoMensagem.value = "";
-});
+async function iniciarOver() {
+  try {
+    await OverMemory.iniciar();
+
+    const historico = await OverMemory.buscarHistorico();
+
+    mensagens.innerHTML = "";
+
+    if (historico.length === 0) {
+      mostrarMensagem(
+        "Over",
+        "Olá! Voltei! Vamos conversar? 😈"
+      );
+    } else {
+      historico.forEach(item => {
+        mostrarMensagem(
+          item.role === "user" ? "Você" : "Over",
+          item.content
+        );
+      });
+    }
+
+    formulario.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const mensagem = campoMensagem.value.trim();
+
+      if (!mensagem) return;
+
+      campoMensagem.value = "";
+
+      mostrarMensagem("Você", mensagem);
+
+      await OverMemory.salvarMensagem("user", mensagem);
+
+      const resposta = Over.responder(mensagem);
+
+      mostrarMensagem("Over", resposta);
+
+      await OverMemory.salvarMensagem("assistant", resposta);
+    });
+
+  } catch (erro) {
+    console.error("Erro ao iniciar a memória:", erro);
+    mostrarMensagem(
+      "Sistema",
+      "Não consegui carregar minha memória."
+    );
+  }
+}
+
+iniciarOver();
