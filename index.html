@@ -3,21 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10111a">
   <title>Overchat 2.0</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
 
+<body>
   <header>
     <h1>OVERCHAT 2.0 👹</h1>
     <p>O retorno do Over</p>
   </header>
 
   <main>
-    <div id="chat">
+    <section id="chat">
       <div class="status">Over está online!</div>
-      <p id="resposta">Olá! Eu sou o Over. Vamos conversar? 😈</p>
-    </div>
+      <div id="mensagens">
+        <p id="resposta">
+          Olá! Eu sou o Over. Vamos conversar? 😈
+        </p>
+      </div>
+    </section>
 
     <form id="formulario">
       <input
@@ -35,6 +40,7 @@
     Overchat 2.0 — Projeto em construção
   </footer>
 
+  <script src="memory.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
