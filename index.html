@@ -4,27 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Overchat 2.0</title>
-  <style>
-    body {
-      background: #10111a;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 30px 15px;
-    }
-
-    h1 {
-      color: #8b7cff;
-    }
-
-    .status {
-      color: #70e0a0;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Overchat 2.0</h1>
-  <p class="status">Sistema inicializado!</p>
-  <p>O Over está voltando. 👹</p>
+
+  <header>
+    <h1>OVERCHAT 2.0 👹</h1>
+    <p>O retorno do Over</p>
+  </header>
+
+  <main>
+    <div id="chat">
+      <div class="status">Over está online!</div>
+      <p id="resposta">Olá! Eu sou o Over. Vamos conversar? 😈</p>
+    </div>
+
+    <form id="formulario">
+      <input
+        type="text"
+        id="mensagem"
+        placeholder="Converse com o Over..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <footer>
+    Overchat 2.0 — Projeto em construção
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
